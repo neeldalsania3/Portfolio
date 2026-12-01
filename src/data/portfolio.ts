@@ -114,7 +114,7 @@ export const experience: Experience[] = [
   {
     company: "Alvi Software Pvt. Ltd.",
     position: "Software Engineer",
-    duration: "April 2025 - Present",
+    duration: "October 2025 - November 2026",
     responsibilities: [
       "Shipped production-grade features across customer engagement, e-commerce administration, and real-time communication platforms, including 4 e-commerce administration modules and 3-panel role-based dashboards",
       "Engineered scalable RESTful APIs in Node.js and Express.js with MVC architecture, centralized middleware, custom error handling, and Multer-based Cloudinary file uploads",
