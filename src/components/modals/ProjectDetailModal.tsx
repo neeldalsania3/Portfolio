@@ -21,11 +21,10 @@ export function ProjectDetailModal({ project, isOpen, onClose }: ProjectDetailMo
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
           />
 
           {/* Modal */}
-          <div className="fixed inset-0 z-50 overflow-y-auto">
+          <div className="fixed inset-0 z-50 overflow-y-auto" onClick={onClose}>
             <div className="flex min-h-full items-center justify-center p-4">
               <motion.div
                 className="glass-card w-full max-w-4xl p-6 sm:p-8 relative"

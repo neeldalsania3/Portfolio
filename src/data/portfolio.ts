@@ -114,7 +114,7 @@ export const experience: Experience[] = [
   {
     company: "Alvi Software Pvt. Ltd.",
     position: "Software Engineer",
-    duration: "October 2025 - November 2026",
+    duration: "October 2025 - Present",
     responsibilities: [
       "Shipped production-grade features across customer engagement, e-commerce administration, and real-time communication platforms, including 4 e-commerce administration modules and 3-panel role-based dashboards",
       "Engineered scalable RESTful APIs in Node.js and Express.js with MVC architecture, centralized middleware, custom error handling, and Multer-based Cloudinary file uploads",
@@ -172,28 +172,28 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Astrology Consultation Platform",
+    title: "Fitness Consultation Platform",
     description:
-      "A real-time consultation platform connecting users with astrologers through live chat and appointment scheduling.",
+      "A real-time consultation platform connecting customers with trainers through live chat and appointment scheduling.",
     detailedDescription:
-      "An interactive platform enabling users to book consultations with professional astrologers. The system features real-time communication, astrologer availability management, and comprehensive booking workflows.",
+      "An interactive platform enabling customers to book consultations with professional trainers. The system features real-time communication, trainer availability management, and comprehensive booking workflows.",
     features: [
-      "Real-time chat system using Socket.io for instant messaging between users and astrologers",
+      "Real-time chat system using Socket.io for instant messaging between customers and trainers",
       "Live consultation notifications for booking confirmations and reminders",
-      "Advanced search and filtering for finding astrologers by specialization, language, and rating",
-      "Server-side pagination for efficiently loading large astrologer directories",
-      "User profile management with consultation history",
-      "Astrologer dashboard for managing availability and appointments",
+      "Advanced search and filtering for finding trainers by specialization, language, and rating",
+      "Server-side pagination for efficiently loading large trainer directories",
+      "Customer profile management with consultation history",
+      "Trainer dashboard for managing availability and appointments",
     ],
     technicalHighlights: [
-      "Modular Express.js architecture with separate routes for users, astrologers, bookings, and chats",
+      "Modular Express.js architecture with separate routes for customers, trainers, bookings, and chats",
       "Socket.io rooms for private one-to-one chat sessions",
       "Rate limiting middleware to prevent API abuse",
       "Mongoose schema design with proper indexing for performance",
       "Custom error handling middleware for consistent API responses",
     ],
     impact:
-      "Platform successfully facilitates consultations with real-time chat providing instant user-astrologer connection and improved engagement.",
+      "Customers can find an available trainer, book a fitness session, and chat directly with their trainer in one place.",
     technologies: ["Node.js", "Express.js", "MongoDB", "Socket.io"],
     githubUrl: "#",
     featured: true,

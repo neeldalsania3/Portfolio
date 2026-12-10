@@ -34,7 +34,7 @@ export function Projects() {
               A Look at My <span className="gradient-text">Product Contributions</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-              From enterprise applications to real-time platforms — full-featured business solutions built for real users.
+              From enterprise applications to real-time platforms — full-featured business solutions built for customers.
             </p>
           </motion.div>
 
