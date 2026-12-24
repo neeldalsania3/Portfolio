@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Download, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { personalInfo } from '../data/portfolio';
 
@@ -12,12 +12,9 @@ export function Hero() {
             <span className="block mt-3 text-[clamp(1rem,4.5vw,1.6rem)] md:text-[clamp(1.15rem,2.1vw,2rem)] font-normal tracking-normal text-blue-100">{personalInfo.title}</span>
           </h1>
           <p className="mt-5 max-w-md text-balance text-sm sm:text-base lg:text-lg leading-relaxed text-blue-50">{personalInfo.pitch}</p>
-          <div className="grid grid-cols-[max-content_auto] max-w-full gap-x-2 gap-y-3 sm:gap-x-3 mt-7 lg:mt-9">
+          <div className="flex flex-wrap justify-center gap-3 mt-7 lg:mt-9">
             <a href="/projects" className="hero-link bg-white text-blue-950">View projects <ArrowUpRight size={17} aria-hidden/></a>
             <a href="/contact" className="hero-link border border-white/60 hover:bg-white/10">Get in touch</a>
-            <a href="/Neel_Dalsania_Resume.pdf" download className="hero-link border border-white/60 hover:bg-white/10">
-              Download resume <Download size={17} aria-hidden />
-            </a>
           </div>
           <div className="flex items-center gap-1 mt-3">
             <a className="hero-social" href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub size={20}/></a>
