@@ -1,79 +1,88 @@
-import { motion } from 'framer-motion';
-import { Code, Server, Wrench } from 'lucide-react';
-import { skills } from '../data/portfolio';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useInView } from 'framer-motion';
+import { Database, Terminal } from 'lucide-react';
+import {
+  SiNextdotjs, SiVuedotjs, SiTypescript, SiTailwindcss, SiReact,
+  SiNodedotjs, SiExpress, SiSocketdotio, SiJavascript,
+  SiMongodb, SiGit, SiGithubcopilot, SiClaudecode, SiCursor,
+} from 'react-icons/si';
 
-const categoryIcons = {
-  'Languages & Frameworks': Code,
-  'Backend & Databases': Server,
-  'Libraries, State Management & Tools': Wrench,
-};
+const groups = [
+  { title: 'Web', items: [
+    ['Next.js', SiNextdotjs],
+    ['React.js', SiReact], ['TypeScript', SiTypescript],
+    ['JavaScript', SiJavascript], ['Tailwind CSS', SiTailwindcss], ['Vue.js', SiVuedotjs],
+  ] },
+  { title: 'APIs & data', items: [
+    ['Node.js', SiNodedotjs], ['Express', SiExpress], ['Socket.IO', SiSocketdotio],
+    ['MongoDB', SiMongodb], ['SQL', Database],
+  ] },
+  { title: 'Tools', items: [
+    ['Git', SiGit],
+    ['Claude Code', SiClaudecode], ['Codex', Terminal],
+    ['Copilot', SiGithubcopilot], ['Cursor', SiCursor],
+  ] },
+] as const;
 
 export function Skills() {
+  const section = useRef<HTMLElement>(null);
+  const inView = useInView(section, { amount: 0.4 });
+  const [current, setCurrent] = useState(0);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+
+  useEffect(() => {
+    if (!inView || keyboardFocus) return;
+    const timer = window.setTimeout(() => setCurrent((current + 1) % groups.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [current, inView, keyboardFocus]);
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = groups.length;
+    const next = {
+      ArrowRight: (index + 1) % count,
+      ArrowLeft: (index + count - 1) % count,
+      Home: 0,
+      End: count - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setCurrent(next);
+    document.getElementById('skill-tab-' + next)?.focus();
+  }
+
   return (
-    <section id="skills" className="py-20 sm:py-32 relative overflow-x-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <p className="section-label mb-4">03 / Skills</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
-            The Toolkit Behind <span className="gradient-text">The Products</span>
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            A comprehensive arsenal of modern technologies and frameworks, carefully chosen to build robust, scalable applications.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {skills.map((group, groupIndex) => {
-            const Icon = categoryIcons[group.category as keyof typeof categoryIcons];
-            
-            return (
-              <motion.div
-                key={group.category}
-                className="glass-card p-6 sm:p-8 relative overflow-hidden group"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
-              >
-                {/* Background decoration */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-accent-primary/10 to-accent-tertiary/10 rounded-full blur-3xl -z-10 group-hover:scale-150 transition-transform duration-500" />
-                
-                {/* Header */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-lg bg-gradient-to-br from-accent-primary/20 to-accent-tertiary/20">
-                    {Icon && <Icon className="w-6 h-6 text-accent-primary dark:text-accent-primary" />}
-                  </div>
-                  <h3 className="text-xl font-semibold font-heading text-accent-primary dark:text-accent-primary">
-                    {group.category}
-                  </h3>
-                </div>
-
-                {/* Skills */}
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill, index) => (
-                    <motion.span
-                      key={skill.name}
-                      className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/50 hover:bg-gradient-to-r hover:from-accent-primary/20 hover:to-accent-tertiary/20 hover:scale-105 transition-all border border-transparent hover:border-accent-primary/30 dark:hover:border-accent-primary/30 cursor-default"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.3, delay: groupIndex * 0.1 + index * 0.05 }}
-                      whileHover={{ y: -2 }}
-                    >
-                      {skill.name}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+    <section ref={section} id="skills" tabIndex={-1} className="editorial-panel section-pad"
+      onFocus={event => setKeyboardFocus(event.target !== event.currentTarget && event.target.matches(':focus-visible'))}
+      onBlur={() => setKeyboardFocus(false)}>
+      <div className="page-width">
+        <div className="flex flex-wrap items-center justify-between gap-6 mb-8 sm:mb-12">
+          <h2 className="section-title mb-0">Technical skills</h2>
+          <div role="tablist" aria-label="Technology categories" className="flex p-1 bg-white dark:bg-zinc-800 border dark:border-white/10 rounded-full">
+            {groups.map(({ title }, index) => (
+              <button key={title} role="tab" id={'skill-tab-' + index}
+                aria-selected={current === index} aria-controls={'skill-panel-' + index}
+                tabIndex={current === index ? 0 : -1}
+                onClick={() => setCurrent(index)} onKeyDown={event => navigate(event, index)}
+                className="px-3 min-[360px]:px-4 sm:px-6 py-2.5 text-sm font-medium rounded-full transition-colors hover:bg-slate-100 dark:hover:bg-zinc-700 aria-selected:!bg-[#2229da] aria-selected:text-white">
+                {title}
+              </button>
+            ))}
+          </div>
         </div>
+        {groups.map(({ title, items }, index) => (
+          <div key={title} role="tabpanel" tabIndex={0} id={'skill-panel-' + index}
+            aria-labelledby={'skill-tab-' + index} hidden={current !== index}
+            className="border-t border-black/15 dark:border-white/15 pt-8 sm:pt-12">
+            <ul className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:justify-between gap-y-6 gap-x-3">
+              {items.map(([label, Icon]) => (
+                <li key={label} className="flex items-center gap-2 sm:gap-3 text-sm xl:text-lg">
+                  <Icon className="size-5 sm:size-7 shrink-0 text-[#2229da] dark:text-[#97adff]" aria-hidden />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,37 +1,55 @@
-import { Preloader } from './components/Preloader';
-import { ScrollProgress } from './components/ScrollProgress';
-import { CursorGlow } from './components/CursorGlow';
+import { useLayoutEffect, type MouseEvent, type ReactNode } from 'react';
+import { BackToTop } from './components/BackToTop';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Experience } from './components/Experience';
-import { Projects } from './components/Projects';
-import { Education } from './components/Education';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
-function App() {
-  return (
-    <div className="relative min-h-screen custom-scrollbar overflow-x-hidden">
-      <Preloader />
-      <ScrollProgress />
-      <CursorGlow />
-      <Navbar />
-      
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Contact />
-      </main>
+const pendingSection = 'portfolio:section';
 
-      <Footer />
+function scrollToSection(id: string, behavior: ScrollBehavior) {
+  const section = document.getElementById(id);
+  if (!section?.matches('main section')) return;
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ behavior });
+}
+
+export default function App({ path, children }: { path: string; children: ReactNode }) {
+  useLayoutEffect(() => {
+    if (path) return;
+    let id = location.hash.slice(1);
+    try {
+      id ||= sessionStorage.getItem(pendingSection) ?? '';
+      sessionStorage.removeItem(pendingSection);
+    } catch { /* Storage may be disabled. */ }
+    if (!id) return;
+    scrollToSection(id, 'instant');
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  }, [path]);
+
+  function handleNavigation(event: MouseEvent<HTMLDivElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href="/"]');
+    if (!link) return;
+    const id = link.dataset.section ?? 'home';
+    if (!path) {
+      event.preventDefault();
+      scrollToSection(id, 'auto');
+    } else if (id !== 'home') {
+      // Pass the destination to the homepage for this tab only.
+      try {
+        sessionStorage.setItem(pendingSection, id);
+      } catch {
+        event.preventDefault();
+        location.assign('/#' + id);
+      }
+    }
+  }
+
+  return (
+    <div className="relative min-h-screen custom-scrollbar overflow-x-hidden" onClick={handleNavigation}>
+      <Navbar path={path} />
+      <main>{children}</main>
+      <Footer isContact={path === '/contact'} />
+      <BackToTop />
     </div>
   );
 }
-
-export default App;

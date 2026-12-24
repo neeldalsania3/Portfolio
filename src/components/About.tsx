@@ -1,87 +1,50 @@
-import { motion } from 'framer-motion';
-import { Lightbulb, Zap, Users, Target } from 'lucide-react';
-import { about } from '../data/portfolio';
+import { ArrowUpRight, MapPin, Store, MessagesSquare, ShieldCheck, PanelsTopLeft } from 'lucide-react';
+import { about, personalInfo } from '../data/portfolio';
 
-const iconMap = {
-  Lightbulb,
-  Zap,
-  Users,
-  Target,
-};
+const icons = { Store, MessagesSquare, ShieldCheck, PanelsTopLeft };
 
 export function About() {
   return (
-    <section id="about" className="py-20 sm:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 dot-pattern opacity-30" />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <p className="section-label mb-4">02 / About</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
-            More Than Just <span className="gradient-text">Code</span>
-          </h2>
-        </motion.div>
-
-        <div className="max-w-7xl mx-auto space-y-12">
-          {/* Main Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="glass-card p-8"
-          >
-            <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-              {about.description}
-            </p>
-            <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              {about.extendedDescription}
-            </p>
-          </motion.div>
-
-          {/* Highlights Grid */}
-          <motion.div
-            className="grid md:grid-cols-2 gap-6"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            {about.highlights.map((highlight, index) => {
-              const Icon = iconMap[highlight.icon as keyof typeof iconMap];
-              
-              return (
-                <motion.div
-                  key={highlight.title}
-                  className="glass-card p-6 group hover:scale-[1.02] transition-all duration-300 glow-hover"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.1 * index }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-tertiary/20 group-hover:scale-110 transition-transform">
-                      <Icon className="w-6 h-6 text-accent-primary dark:text-accent-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-semibold font-heading mb-2 group-hover:text-accent-primary dark:group-hover:text-accent-primary transition-colors">
-                        {highlight.title}
-                      </h3>
-                      <p className="text-slate-600 dark:text-slate-400">
-                        {highlight.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+    <section id="about" className="editorial-panel pt-28 sm:pt-32 pb-16 lg:pb-24">
+      <div className="page-width">
+        <div className="grid lg:grid-cols-[.95fr_1.05fr] gap-5">
+          <div className="blue-panel relative overflow-hidden text-white rounded-xl flex flex-col items-start p-6 sm:p-10">
+            <div className="flex items-center gap-4">
+              <div className="profile-photo">
+                <img src="/neel-dalsania-480.webp" width="480" height="480" alt="Neel Dalsania" />
+              </div>
+              <h1 className="text-[clamp(1.75rem,4.5vw,3.75rem)] leading-[1.12]">About me</h1>
+            </div>
+            <p className="mt-6 text-xl sm:text-2xl">I&rsquo;m {personalInfo.name}, a software engineer working across frontend and backend development.</p>
+            <div className="flex flex-wrap items-center justify-between w-full gap-5 mt-auto pt-12">
+              <span className="inline-flex items-center gap-2"><MapPin size={18}/>{personalInfo.location}</span>
+              <a href="/contact" className="inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 text-sm font-medium transition-transform hover:-translate-y-1">
+                Get in touch <ArrowUpRight size={17}/>
+              </a>
+            </div>
+          </div>
+          <div className="rounded-xl bg-white dark:bg-[#1b1c1f] p-6 sm:p-10 flex flex-col justify-center gap-5">
+            <h2 className="text-2xl sm:text-3xl">How I work</h2>
+            <p className="leading-relaxed text-slate-700 dark:text-slate-300">{about.description}</p>
+            <p className="leading-relaxed text-slate-700 dark:text-slate-300">{about.extendedDescription}</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-5 mt-14 sm:mt-20 mb-8">
+          <h2 className="text-3xl sm:text-4xl font-medium">What I build</h2>
+          <a className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-300 hover:opacity-75" href="/projects">View projects <ArrowUpRight size={18}/></a>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          {about.highlights.map(({title, description, icon}) => {
+            const Icon = icons[icon as keyof typeof icons];
+            return (
+              <article key={title} className="bg-white dark:bg-[#1b1c1f] rounded-xl p-6 sm:p-8">
+                <h3 className="flex items-center gap-3 text-lg sm:text-xl font-medium">
+                  <Icon className="text-blue-700 dark:text-blue-300 shrink-0" aria-hidden/>{title}
+                </h3>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

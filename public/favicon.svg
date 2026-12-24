@@ -1,31 +1,13 @@
-<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>ND</title>
   <defs>
-    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(160)">
-      <stop offset="0%" style="stop-color:#07b6eb;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#040fe0;stop-opacity:0.99" />
+    <linearGradient id="tile" x1="4" y1="0" x2="56" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2327ed"/>
+      <stop offset=".62" stop-color="#161bc9"/>
+      <stop offset="1" stop-color="#1014aa"/>
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
-  
-  <!-- Outer circle with gradient -->
-  <circle cx="64" cy="64" r="58" fill="url(#blueGrad)" filter="url(#glow)"/>
-  
-  <!-- Inner circle -->
-  <circle cx="64" cy="64" r="48" fill="#0a0e1a" opacity="0.9"/>
-  
-  <!-- Letter N with gradient -->
-  <path d="M 42 45 L 42 83 L 48 83 L 48 58 L 73 83 L 86 83 L 86 45 L 80 45 L 80 70 L 55 45 Z" 
-        fill="url(#blueGrad)" 
-        stroke="url(#blueGrad)" 
-        stroke-width="1.5"/>
-  
-  <!-- Accent dots -->
-  <circle cx="37" cy="40" r="2.5" fill="#07b6eb" opacity="0.8"/>
-  <circle cx="91" cy="88" r="2.5" fill="#040fe0" opacity="0.8"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#tile)" stroke="#fff" stroke-opacity=".45"/>
+  <path fill="#cddcff" d="M28 15h10a17 17 0 0 1 0 34H28v-7h10a10 10 0 0 0 0-20H28z"/>
+  <path fill="#fff" d="M9 49V15h7l12 20V15h7v34h-7L16 29v20z"/>
 </svg>
