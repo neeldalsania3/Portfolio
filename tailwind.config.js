@@ -19,9 +19,9 @@ export default {
         'text-light': '#101828',
       },
       fontFamily: {
-        sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        heading: ['Space Grotesk', 'Sora', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Inter Variable', 'system-ui', 'sans-serif'],
+        heading: ['Inter Variable', 'Arial', 'sans-serif'],
+        mono: ['ui-monospace', 'Consolas', 'monospace'],
       },
       animation: {
         'fade-up': 'fadeUp 0.5s ease-out',

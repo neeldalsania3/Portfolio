@@ -1,34 +1,19 @@
-# Neel Dalsania | Portfolio
+# Neel Dalsania portfolio
 
-A responsive portfolio built with React, TypeScript, Vite, and Tailwind CSS. It includes dark/light themes, animated sections, and a Web3Forms contact form.
+Run npm ci and npm run dev with Node 22.12+ or 24. Edit the content in src/data/portfolio.ts.
 
-## Run locally
+## Static hosting
 
-Requires Node.js 20.19+ or 22.12+.
+Run npm run build and npm run portable. Extract the upload ZIP or copy the contents of node_modules/.portfolio-upload into the site's web root. The top-level index.html, assets folder and page directories must be together. Keep private documents, source files and environment files outside the web root.
 
-```bash
-npm install
-npm run dev
-```
+For Vercel, deploy the source using npm run build and dist as the output directory. The project includes vercel.json for clean URLs and HTTP headers.
 
-For the contact form, create a `.env` file in the project root:
+## Optional settings
 
-```env
-VITE_WEB3FORMS_ACCESS_KEY=your_access_key
-```
+Set VITE_SITE_URL to the public HTTPS origin before building to generate a sitemap and absolute canonical and sharing URLs. Without it, the site uses root-relative URLs and does not advertise a sitemap.
 
-Get an access key from [Web3Forms](https://web3forms.com/). The `.env` file is ignored by Git.
+The contact form opens a draft in the visitor's email app. To use Web3Forms instead, set VITE_WEB3FORMS_ACCESS_KEY before building and configure the provider's form settings. Only use client-safe values in VITE_ variables.
 
-## Deploy
+## Checks
 
-Import the repository into [Vercel](https://vercel.com/), then add `VITE_WEB3FORMS_ACCESS_KEY` under **Project Settings → Environment Variables** and deploy. Restrict the key to your site domain in Web3Forms.
-
-## Useful commands
-
-```bash
-npm run build    # Type-check and create the production build
-npm run lint     # Check code style
-npm run preview  # Preview the production build locally
-```
-
-Update portfolio content in `src/data/portfolio.ts`. To add a resume, place `resume.pdf` in `public/`.
+Run npm run lint, npm run build, npm run preview and npm audit. For a fresh portable export, use a clean staging directory. Test deep links, theme switching, project navigation and contact form behavior.

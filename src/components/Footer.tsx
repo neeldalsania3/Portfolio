@@ -1,62 +1,42 @@
-import { motion } from 'framer-motion';
-import { ArrowUp, Mail } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
-import { scrollToTop } from '../lib/utils';
 
-export function Footer() {
+export function Footer({ isContact }: { isContact: boolean }) {
   return (
-    <footer className="py-12 border-t border-slate-200 dark:border-slate-800 relative">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Logo and Copyright */}
-          <div className="text-center sm:text-left">
-            <p className="text-xl font-bold font-heading mb-2">
-              ND<span className="text-accent-primary dark:text-accent-tertiary">.</span>
-            </p>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-            </p>
+    <footer className="site-footer relative text-white">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 pt-14 lg:pt-20">
+        <a href={isContact ? "/" : "/contact"} className="footer-heading flex items-center justify-between gap-6 pb-8 border-b border-dashed border-white/40">
+          <h2 className="text-[clamp(2.5rem,6.5vw,6rem)] leading-[1.14] font-normal">
+            {isContact ? personalInfo.name : 'Let’s work together'}
+          </h2>
+          <ArrowUpRight className="hidden sm:block size-16 lg:size-24" strokeWidth={1.15} aria-hidden />
+        </a>
+        <div className="grid grid-cols-2 md:grid-cols-[1fr_1fr_1fr_2fr] gap-8 pt-8 pb-12 lg:pb-16">
+          <div className="space-y-3">
+            <a href="/" className="block">Home</a>
+            <a href="/about" className="block">About Me</a>
+            <a href="/" data-section="skills" className="block">Skills</a>
           </div>
-
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="GitHub"
-            >
-              <FaGithub className="w-5 h-5" />
-            </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedin className="w-5 h-5" />
-            </a>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Email"
-            >
-              <Mail className="w-5 h-5" />
+          <div className="space-y-3">
+            <a href="/" data-section="experience" className="block">Experience</a>
+            <a href="/projects" className="block">Projects</a>
+            <a href="/" data-section="education" className="block">Education</a>
+          </div>
+          <div className="flex gap-5 md:flex-col md:gap-3 col-span-2 md:col-span-1">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight className="inline" size={15}/></a>
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight className="inline" size={15}/></a>
+          </div>
+          <div className="col-span-2 md:col-span-1">
+            <p className="max-w-sm leading-relaxed">{isContact ? 'Explore my work in e-commerce, customer engagement and real-time messaging.' : 'Have a project in mind or a role to discuss? Tell me what you’re building.'}</p>
+            <a href={isContact ? '/projects' : '/contact'} className="mt-5 inline-flex items-center gap-3 bg-white text-black rounded-full px-5 py-3 text-sm font-medium transition-transform hover:-translate-y-1">
+              {isContact ? 'View projects' : 'Get in touch'} <ArrowUpRight size={17}/>
             </a>
           </div>
-
-          {/* Back to Top */}
-          <motion.button
-            onClick={scrollToTop}
-            className="glass-card p-3 hover:scale-110 transition-transform glow-hover"
-            whileHover={{ y: -5 }}
-            aria-label="Back to top"
-          >
-            <ArrowUp className="w-5 h-5" />
-          </motion.button>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 border-t border-white/25 py-6 pr-12 text-sm">
+          <a href="/" aria-label="Neel Dalsania home"><img src="/favicon.svg" width="34" height="34" alt="" /></a>
+          <span>&copy; {new Date().getFullYear()} {personalInfo.name}</span>
+          <span className="ml-auto hidden sm:block">{personalInfo.location}</span>
         </div>
       </div>
     </footer>

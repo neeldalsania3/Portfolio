@@ -3,110 +3,48 @@
 export const personalInfo = {
   name: "Neel Dalsania",
   title: "Software Engineer",
-  subtitle: "Full-Stack: React.js, Node.js, Vue.js",
   location: "Ahmedabad, India",
   email: "neeldalsania333@gmail.com",
   linkedin: "https://linkedin.com/in/neel-dalsania-a96051225",
   github: "https://github.com/neeldalsania3",
-  resumeUrl: "/Neel_Dalsania_Resume.pdf",
-  pitch: "Crafting scalable, user-centric web applications that solve real-world business challenges",
-  tagline: "Building Digital Solutions That Make a Difference",
-  rotatingTexts: [
-    "Software Engineer",
-    "Full-Stack Developer"
-  ],
+  pitch: "Crafting scalable, user-centric web applications that solve real-world business challenges.",
 };
 
 export const about = {
   description:
-    "I'm a passionate Software Engineer specializing in full-stack web development with over a year of hands-on experience. I thrive on transforming complex business requirements into elegant, scalable solutions. My expertise lies in building robust applications using React.js, Node.js, and Vue.js, with a strong focus on creating intuitive user experiences and maintaining clean, efficient code.",
+    "At Alvi Software, I worked on both sides of web applications. I built dashboards in React, Next.js and Vue, and wrote the Node.js APIs that power them.",
   extendedDescription:
-    "Beyond just writing code, I'm deeply invested in understanding the 'why' behind every feature. I believe great software is born from the intersection of technical excellence and genuine empathy for user needs. Whether it's architecting RESTful APIs, implementing real-time features with WebSockets, or crafting responsive UIs, I approach each challenge as an opportunity to learn and deliver value.",
+    "One of my favorite problems is deciding what each person needs to see. On a food delivery platform, customers need to find a restaurant, restaurant staff need to manage orders, and administrators need to track activity across the platform.",
   highlights: [
     {
-      title: "Problem Solver",
-      description: "Turning complex challenges into elegant solutions through systematic thinking and creative approaches.",
-      icon: "Lightbulb",
+      title: "Store operations",
+      description: "I built four modules that let store teams manage products, orders, inventory and receipts.",
+      icon: "Store",
     },
     {
-      title: "Fast Learner",
-      description: "Quickly adapting to new technologies and frameworks to deliver modern, efficient solutions.",
-      icon: "Zap",
+      title: "Real-time chat",
+      description: "I connected customers and trainers through live chat and message notifications alongside their session bookings.",
+      icon: "MessagesSquare",
     },
     {
-      title: "Team Player",
-      description: "Collaborating effectively with cross-functional teams to build products that users love.",
-      icon: "Users",
+      title: "Role-based access",
+      description: "I separated customer, restaurant and admin permissions and implemented session renewal with refresh tokens.",
+      icon: "ShieldCheck",
     },
     {
-      title: "Quality Focused",
-      description: "Writing clean, maintainable code with comprehensive testing and documentation.",
-      icon: "Target",
+      title: "Live previews",
+      description: "I built a preview that lets store teams see how ratings and reviews will appear as they change the widget settings.",
+      icon: "PanelsTopLeft",
     },
   ],
 };
-
-export interface Skill {
-  name: string;
-  icon?: string;
-}
-
-export interface SkillGroup {
-  category: string;
-  skills: Skill[];
-}
-
-export const skills: SkillGroup[] = [
-  {
-    category: "Languages & Frameworks",
-    skills: [
-      { name: "JavaScript (ES6+)" },
-      { name: "TypeScript" },
-      { name: "React.js" },
-      { name: "Vue.js" },
-      { name: "HTML5" },
-      { name: "CSS3" },
-    ],
-  },
-  {
-    category: "Backend & Databases",
-    skills: [
-      { name: "Node.js" },
-      { name: "Express.js" },
-      { name: "RESTful APIs" },
-      { name: "MongoDB" },
-      { name: "Mongoose" },
-      { name: "Aggregation Pipelines" },
-      { name: "SQL" },
-      { name: "Redis" },
-      { name: "JWT Authentication" },
-      { name: "Multer" },
-      { name: "Cloudinary" },
-    ],
-  },
-  {
-    category: "Libraries, State Management & Tools",
-    skills: [
-      { name: "Redux Toolkit" },
-      { name: "Context API" },
-      { name: "React Router" },
-      { name: "React Hook Form" },
-      { name: "Tailwind CSS" },
-      { name: "Axios" },
-      { name: "Pinia" },
-      { name: "Chart.js" },
-      { name: "Socket.io" },
-      { name: "Git" },
-      { name: "GitHub" },
-    ],
-  },
-];
 
 export interface Experience {
   company: string;
   position: string;
   duration: string;
   location?: string;
+  technologies: string[];
   responsibilities: string[];
 }
 
@@ -115,15 +53,19 @@ export const experience: Experience[] = [
     company: "Alvi Software Pvt. Ltd.",
     position: "Software Engineer",
     duration: "October 2025 - Present",
+    technologies: ["React.js", "Next.js", "Express.js", "Node.js"],
     responsibilities: [
-      "Shipped production-grade features across customer engagement, e-commerce administration, and real-time communication platforms, including 4 e-commerce administration modules and 3-panel role-based dashboards",
-      "Engineered scalable RESTful APIs in Node.js and Express.js with MVC architecture, centralized middleware, custom error handling, and Multer-based Cloudinary file uploads",
-      "Secured customer, restaurant, and admin panels with RBAC, bcrypt password hashing, and dual-token JWT authentication (access token plus HTTP-only refresh token)",
+      "Built customer engagement and real-time messaging features with React.js, Next.js, Express.js, Node.js and Vue.js.",
+      "Delivered four e-commerce modules for products, orders, inventory and receipts, plus dashboards for three user roles.",
+      "Built REST APIs with shared error handling and file uploads to Cloudinary.",
+      "Set up role-based access and session renewal for customers, restaurant staff and administrators.",
     ],
   },
 ];
 
 export interface Project {
+  slug: string;
+  category: string;
   title: string;
   description: string;
   detailedDescription?: string;
@@ -131,18 +73,17 @@ export interface Project {
   technicalHighlights?: string[];
   impact?: string;
   technologies: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
+    slug: "food-delivery",
+    category: "Food delivery",
     title: "Food Delivery Platform",
     description:
-      "A comprehensive multi-panel food delivery system with restaurant discovery, order management, and analytics dashboards.",
+      "Customers find restaurants and track orders while staff manage deliveries from their own dashboards.",
     detailedDescription:
-      "A full-stack food delivery platform designed to connect customers, restaurants, and administrators through separate role-based dashboards. The system handles the complete order lifecycle from browse to delivery, with features for restaurant search and real-time order tracking.",
+      "A customer needs to find a restaurant and follow an order. Restaurant staff need to see what to prepare next. I built separate dashboards for those jobs and a third for administrators overseeing the platform.",
     features: [
       "Built three separate dashboards (Customer, Restaurant, Admin) with distinct workflows and role-based permissions",
       "Implemented MongoDB Aggregation Pipelines for complex restaurant search queries with filters for cuisine, rating, and delivery time",
@@ -151,13 +92,14 @@ export const projects: Project[] = [
     ],
     technicalHighlights: [
       "Role-Based Access Control (RBAC) with dual-token JWT authentication (access + HTTP-only refresh tokens)",
+      "Designed the refresh token flow with Claude CLI and checked the implementation in code review.",
       "Password hashing with bcrypt for secure credential storage",
       "Redux Toolkit for centralized state management across dashboards",
       "React Router for navigation and protected routes",
       "MongoDB indexing on restaurant location and rating fields for optimized queries",
     ],
     impact:
-      "Successfully deployed and handling daily orders with improved search performance through caching and database indexing strategies.",
+      "The platform handles daily orders. Caching restaurant data and indexing location and rating fields improved search performance.",
     technologies: [
       "React.js",
       "Redux Toolkit",
@@ -167,16 +109,15 @@ export const projects: Project[] = [
       "Redis",
       "JWT",
     ],
-    githubUrl: "#",
-    liveUrl: "#",
-    featured: true,
   },
   {
+    slug: "fitness-consultation",
+    category: "Health & fitness",
     title: "Fitness Consultation Platform",
     description:
-      "A real-time consultation platform connecting customers with trainers through live chat and appointment scheduling.",
+      "Customers compare trainers, book a session and chat with their trainer in one place.",
     detailedDescription:
-      "An interactive platform enabling customers to book consultations with professional trainers. The system features real-time communication, trainer availability management, and comprehensive booking workflows.",
+      "I built a booking flow that connects trainer availability, appointment reminders and private chat. Customers can filter trainers by specialty and language before choosing a time.",
     features: [
       "Real-time chat system using Socket.io for instant messaging between customers and trainers",
       "Live consultation notifications for booking confirmations and reminders",
@@ -187,6 +128,7 @@ export const projects: Project[] = [
     ],
     technicalHighlights: [
       "Modular Express.js architecture with separate routes for customers, trainers, bookings, and chats",
+      "Used Codex to draft event handlers and tested the chat and notification flows before release.",
       "Socket.io rooms for private one-to-one chat sessions",
       "Rate limiting middleware to prevent API abuse",
       "Mongoose schema design with proper indexing for performance",
@@ -195,15 +137,15 @@ export const projects: Project[] = [
     impact:
       "Customers can find an available trainer, book a fitness session, and chat directly with their trainer in one place.",
     technologies: ["Node.js", "Express.js", "MongoDB", "Socket.io"],
-    githubUrl: "#",
-    featured: true,
   },
   {
-    title: "Onsite Manager (Customer Engagement Platform)",
+    slug: "onsite-manager",
+    category: "E-commerce",
+    title: "Onsite Manager",
     description:
-      "A multi-tenant SaaS platform for e-commerce businesses to manage customer engagement, reviews, and store operations.",
+      "Retail teams manage orders and inventory, track sales and preview customer reviews across stores.",
     detailedDescription:
-      "An enterprise-grade customer engagement and marketing automation platform serving multiple e-commerce clients simultaneously. The system provides a centralized dashboard for managing products, orders, inventory, and customer reviews.",
+      "I worked on a shared platform for online stores. Each team manages its own products, orders and inventory, and can preview how a reviews widget will look before it goes live.",
     features: [
       "Multi-tenant architecture supporting multiple enterprise clients with data isolation",
       "Built 4 e-commerce administration modules: Product Management, Order Processing, Inventory Tracking, and Receipt Generation",
@@ -213,18 +155,17 @@ export const projects: Project[] = [
       "Responsive design optimized for desktop workflows",
     ],
     technicalHighlights: [
+      "Used GitHub Copilot to draft complex table logic and reviewed the generated code.",
       "Centralized Pinia state management for global app state and cross-module communication",
-      "Vue.js option API for maintainable component logic",
+      "Vue.js Options API for maintainable component logic",
       "Dynamic theme system allowing clients to customize widget appearance",
       "Backend-generated JavaScript widgets for website embedding",
       "Lazy loading and code splitting for optimized initial page loads",
       "TypeScript for type-safe component props and store actions",
     ],
     impact:
-      "Successfully deployed for multiple enterprise clients processing orders daily. The modular architecture allows streamlined onboarding of new clients.",
+      "Multiple retail clients use the platform to process daily orders. Shared modules let the team add new stores without rebuilding the dashboard.",
     technologies: ["Vue.js", "Pinia", "Chart.js", "TypeScript"],
-    githubUrl: "#",
-    featured: true,
   },
 ];
 
@@ -257,19 +198,4 @@ export const education: Education[] = [
     duration: "2019",
     score: "91.8%",
   },
-];
-
-export const techStack = [
-  "React.js",
-  "Node.js",
-  "Express.js",
-  "TypeScript",
-  "JavaScript",
-  "MongoDB",
-  "Vue.js",
-  "Redux",
-  "Tailwind CSS",
-  "Git",
-  "REST APIs",
-  "Socket.io",
 ];
