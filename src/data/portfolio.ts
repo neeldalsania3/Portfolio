@@ -7,7 +7,7 @@ export const personalInfo = {
   email: "neeldalsania333@gmail.com",
   linkedin: "https://linkedin.com/in/neel-dalsania-a96051225",
   github: "https://github.com/neeldalsania3",
-  pitch: "Crafting scalable, user-centric web applications that solve real-world business challenges.",
+  pitch: "I build scalable web applications with clean code, practical solutions, and better user experiences that solve real-world business problems.",
 };
 
 export const about = {
