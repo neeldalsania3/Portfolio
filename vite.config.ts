@@ -2,11 +2,11 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Connect } from 'vite'
 import { pageHead } from './src/seo.ts'
 
-const resumeDownload: Connect.NextHandleFunction = (req, res, next) => {
+// Match Vercel's clean URL for the standalone download page.
+const resumePage: Connect.NextHandleFunction = (req, _res, next) => {
   const path = req.url?.split('?')[0]
   if ((req.method === 'GET' || req.method === 'HEAD') && (path === '/resume' || path === '/resume/')) {
-    req.url = '/Neel_Dalsania_Resume.pdf'
-    res.setHeader('Content-Disposition', 'attachment; filename="Neel_Dalsania_Resume.pdf"')
+    req.url = '/resume.html'
   }
   next()
 }
@@ -18,10 +18,10 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), {
       name: 'resume-download',
       configureServer(server) {
-        server.middlewares.use(resumeDownload)
+        server.middlewares.use(resumePage)
       },
       configurePreviewServer(server) {
-        server.middlewares.use(resumeDownload)
+        server.middlewares.use(resumePage)
       },
     }, {
       name: 'portfolio-dev-metadata',
